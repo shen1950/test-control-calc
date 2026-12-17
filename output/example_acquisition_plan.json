@@ -1,0 +1,206 @@
+{
+  "schema": "test-control-calc/acquisition-plan/v1",
+  "tool": "test-control-calc",
+  "version": "1.0.0",
+  "command": "acquisition-plan",
+  "model": "simplified-sampling-filter-quantization-error-budget",
+  "disclaimer": "本工具输出为基于经典教材简化公式的工程估算，仅作教学、方案初筛与整定初值参考；不能替代器件数据手册、标准试验、实测标定、闭环仿真与安全评审，所有结果需工程人员复核后使用。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:51:31Z"
+  },
+  "inputs": {
+    "f_max_hz": 1000.0,
+    "amp_error_pct": 1.0,
+    "snr_db": null,
+    "protection_factor": 2.56,
+    "sampling_rate_hz_input": null,
+    "sampling_rate_used_hz": 5120.0,
+    "sampling_rate_source": "min_sampling_rate",
+    "filter_cutoff_hz_input": null,
+    "filter_order_input": null,
+    "alias_error_pct_input": null,
+    "passband_error_pct_input": null,
+    "adc_bits_input": 12,
+    "adc_range_input": null,
+    "adc_sinad_db_input": null,
+    "target_snr_db_input": null,
+    "quant_error_pct_input": null,
+    "quant_error_mode": "max",
+    "sensor_range": 10.0,
+    "signal_amplitude": 8.0,
+    "sensor_accuracy_pct_fs": 0.1,
+    "sensor_count": 4,
+    "sensor_combine": "sum",
+    "channels": 1,
+    "error_sources": [
+      "gain_nonlin=0.05"
+    ]
+  },
+  "units": {
+    "frequency": "Hz",
+    "sampling_rate": "Hz",
+    "filter_cutoff": "Hz",
+    "filter_order": "阶",
+    "adc_bits": "bit",
+    "quantization": "%FS",
+    "sensor_range": "工程单位或 V（满量程幅值上限）",
+    "sensor_amplitude": "工程单位或 V（信号峰值）",
+    "error": "%FS 或 %（相对信号幅值，字段名注明）",
+    "snr": "dB"
+  },
+  "sampling": {
+    "f_max_hz": 1000.0,
+    "nyquist_rate_hz": 2000.0,
+    "protection_factor": 2.56,
+    "min_sampling_rate_hz": 5120.0,
+    "sampling_rate_hz": 5120.0,
+    "sampling_rate_source": "min_sampling_rate",
+    "samples_per_fmax_period": 5.12,
+    "image_frequency_hz": 4120.0,
+    "formula": "fs_min = 2 · f_max · k；最低镜像频率 f_img = fs − f_max（折叠到 f_max）"
+  },
+  "anti_aliasing_filter": {
+    "design_mode": "recommended_design",
+    "type": "butterworth_lowpass",
+    "response_formula": "|H(f)| = 1 / sqrt(1 + (f / fc)^(2n))",
+    "passband_edge_hz": 1000.0,
+    "stopband_edge_hz": 4120.0,
+    "cutoff_hz": 1476.528150262,
+    "cutoff_defaulted": false,
+    "order": 5,
+    "order_is_recommended": true,
+    "order_raw_design": 4.628719835,
+    "min_order_for_alias": 5,
+    "min_order_for_passband": 5,
+    "max_order_for_passband": null,
+    "order_raw_alias": 4.48772281,
+    "order_raw_passband": 5.0,
+    "alias_budget_pct": 1.0,
+    "passband_budget_pct": 1.0,
+    "required_stopband_attenuation_db": 40.0,
+    "required_passband_attenuation_db": 0.087296108,
+    "actual_attenuation_db_at_stopband": 44.565700258,
+    "alias_error_pct": 0.591173539,
+    "passband_droop_pct": 1.0,
+    "meets_alias_budget": true,
+    "meets_passband_budget": true,
+    "feasible": true,
+    "infeasible_reasons": []
+  },
+  "adc": {
+    "bits_used": 12,
+    "bits_input": 12,
+    "recommended_min_bits": null,
+    "min_bits_for_snr": null,
+    "min_bits_for_quant_error": null,
+    "quant_error_mode": "max",
+    "meets_min_bits": null,
+    "lsb_pct_fs": 0.024414062,
+    "quantization_max_error_pct_fs": 0.012207031,
+    "quantization_rms_error_pct_fs": 0.007047733,
+    "ideal_snr_db": 74.0,
+    "enob_from_sinad": null,
+    "lsb_volts": null,
+    "lsb_engineering_units": 0.002441406,
+    "formulas": {
+      "lsb": "q = FS / 2^N",
+      "max_error": "|e_q|max = q / 2 → 100 / 2^(N+1) %FS",
+      "rms_error": "e_q,rms = q / sqrt(12) → 100 / (2^N · sqrt(12)) %FS",
+      "ideal_snr_db": "SNR_ideal = 6.02·N + 1.76 dB（满幅正弦）",
+      "enob": "ENOB = (SINAD − 1.76) / 6.02",
+      "min_bits_for_snr": "N ≥ (SNR − 1.76) / 6.02 向上取整",
+      "min_bits_for_quant_max": "N ≥ log2(50 / ε_max%)",
+      "min_bits_for_quant_rms": "N ≥ log2(100 / (ε_rms% · sqrt(12)))"
+    }
+  },
+  "error_budget": {
+    "amplitude_error_budget_pct": 1.0,
+    "amplitude_error_budget_source": "amp-error-pct",
+    "snr_db_input": null,
+    "snr_equivalent_amplitude_error_pct": null,
+    "alias_budget_pct": 1.0,
+    "passband_budget_pct": 1.0,
+    "full_scale_items": [
+      {
+        "name": "sensor_accuracy",
+        "worst_case_pct_fs": 0.4,
+        "rss_pct_fs": 0.2,
+        "basis": "4 个相同精度传感器输出相加：最坏同向 ×4，独立同分布 RSS ×√4"
+      },
+      {
+        "name": "adc_quantization",
+        "worst_case_pct_fs": 0.012207031,
+        "rss_pct_fs": 0.007047733,
+        "basis": "最坏情况取 ±0.5 LSB 最大误差 100/2^(N+1) %FS；RSS 取均匀量化 RMS q/√12 = 100/(2^N·√12) %FS"
+      },
+      {
+        "name": "gain_nonlin",
+        "worst_case_pct_fs": 0.05,
+        "rss_pct_fs": 0.05,
+        "basis": "用户附加误差源（按 %FS 误差限；最坏情况按上界，RSS 按同一限值独立合成）"
+      }
+    ],
+    "full_scale_composite": {
+      "worst_case_pct_fs": 0.462207031,
+      "rss_pct_fs": 0.206275715,
+      "worst_case_engineering_units": 0.046220703,
+      "rss_engineering_units": 0.020627571,
+      "formulas": "worst_case = Σ 各源上界；RSS = sqrt(Σ 各源²)"
+    },
+    "signal_relative_items": [
+      {
+        "name": "aliasing",
+        "error_pct_of_signal": 0.591173539,
+        "basis": "给定/推荐滤波器在镜像频率 f_img 处的幅值衰减（最坏单频干扰）"
+      },
+      {
+        "name": "filter_passband_droop",
+        "error_pct_of_signal": 1.0,
+        "basis": "Butterworth 低通在 f_max 处的带内幅值衰减"
+      }
+    ],
+    "signal_amplitude": 8.0,
+    "sensor_range": 10.0,
+    "full_scale_utilization_pct": 80.0,
+    "total_composite": {
+      "available": true,
+      "scale_fs_to_signal": 1.25,
+      "note": "满量程误差项按 FS/信号幅值 折算为相对信号幅值误差，再与混叠、带内衰减项合成",
+      "composite_rss_pct_of_signal": 1.189945,
+      "composite_worst_case_pct_of_signal": 2.168932,
+      "within_budget_rss": false,
+      "within_budget_worst_case": false
+    }
+  },
+  "recommendations": [
+    "最低采样率（奈奎斯特率）：2·f_max = 2000 Hz；按保护系数 k=2.56 的最低采样率 = 5120 Hz",
+    "抗混叠 Butterworth 低通建议：截止频率 fc ≈ 1476.52815 Hz，阶数 n = 5",
+    "ADC 分辨率：未指定要求；按 12 bit 计算理想 SNR ≈ 74 dB、量化步长 0.02441 %FS",
+    "工程上建议为 ADC 选型预留 1~2 bit 余量并参考器件 SINAD/ENOB（而非仅标称位数）；若传感器占满量程不足可换小量程",
+    "误差预算分配：先明确传感器精度/量化/混叠/带内衰减各自占比，再用 RSS 评估典型总误差、最坏情况评估极限；RSS 合成要求各误差源相互独立且无共同系统偏置"
+  ],
+  "assumptions": [
+    "抗混叠滤波器按理想 Butterworth 低通幅频特性 |H(f)| = 1/sqrt(1+(f/fc)^(2n)) 估算；只考虑最低镜像频率 f_img = fs − f_max 处的最坏单频干扰分量（折叠到 f_max）",
+    "带内衰减预算与混叠误差预算默认都取允许幅值误差（滤波器独占预算为保守设计）；可用 --alias-error-pct / --passband-error-pct 单独分摊",
+    "推荐设计（未给 --filter-cutoff 与 --filter-order）采用经典 Butterworth 阶数公式：通带边界 f_p=f_max 允许衰减 A_p（由带内衰减预算换算），阻带边界 f_s=f_img 要求衰减 A_s（由混叠预算换算）",
+    "ADC 量化按理想均匀量化：q = FS/2^N，最大误差 ±q/2 = FS/2^(N+1)，RMS 误差 q/√12；理想满幅正弦 SNR = 6.02N + 1.76 dB，ENOB = (SINAD − 1.76)/6.02",
+    "假设传感器满量程输出经调理后与 ADC 输入满量程线性对应（增益匹配），因此传感器 %FS 可直接映射到量化 %FS；未提供 --sensor-range 时仅给相对 %FS 结果",
+    "满量程值 FS（--sensor-range）按传感器可测幅值上限解释：±10 V 量程填 10、0–5 V 量程填 5；%FS 误差 = 百分比 × FS，换算相对信号误差时乘以 FS / 信号幅值",
+    "误差合成最坏情况：各误差源上界线性相加（传感器按同向最坏；量化取最大误差）；RSS：各误差源按独立、同置信水平平方和开方（量化取均匀分布 RMS q/√12；附加源按其误差限值）",
+    "多传感器合成 --sensor-count m：sum 表示 m 个相同传感器输出相加（最坏 ×m、RSS ×√m）；mean 表示取平均（最坏 ×1、RSS /√m）",
+    "允许幅值误差 --amp-error-pct 相对被关注信号分量（f_max 附近）幅值；--snr-db 按噪声 RMS 与信号幅值比定义：等效幅值误差 = 100·10^(−SNR/20) %"
+  ],
+  "warnings": [
+    "传感器数量 4 大于通道数 1，请确认通道分配/多路复用是否足够（本工具未评估）",
+    "总误差 RSS=1.1899%（相对信号幅值）超过允许幅值误差 1%",
+    "总误差最坏情况=2.1689%（相对信号幅值）超过允许幅值误差 1%"
+  ],
+  "not_evaluated": [
+    "抗混叠滤波器相位非线性、群时延、阶跃响应与带内纹波（未建模；按理想 Butterworth 幅频平坦近似）",
+    "ADC 的 INL/DNL、失调误差、增益误差、温漂、码字边界与时钟抖动（未建模，仅按理想均匀量化）",
+    "多通道串扰、通道间同步误差、多路复用扫描建立时间（未评估）",
+    "数字滤波/抽取滤波对混叠的进一步抑制与功耗/资源开销（未评估）",
+    "传感器动态带宽、谐振、量程外饱和非线性与安装误差（未评估）",
+    "实际信号频谱分布与滤波器真实阻带泄漏（未评估；只按最坏单频干扰估算）"
+  ]
+}
