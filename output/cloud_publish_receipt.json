@@ -1,0 +1,103 @@
+{
+  "schema": "test-control-calc/cloud-publish-receipt/v1",
+  "tool": "test-control-calc",
+  "version": "1.0.0",
+  "channel": "bohrium-cloud-skill-zip",
+  "skill_id": 2586,
+  "name": "test-control-calc",
+  "version_label": "1.0.0",
+  "version_id": "skillver_R6E44S6MkGGzRNE4b8iMH_AS",
+  "source_draft_revision": 1,
+  "draft_revision": 1,
+  "published_at": "2026-12-17T18:52:45.194Z",
+  "visibility_final": "public",
+  "visibility_steps": [
+    {
+      "step": "visibility_private",
+      "ok": true,
+      "visibility": "private"
+    },
+    {
+      "step": "visibility_public",
+      "ok": true,
+      "visibility": "public"
+    }
+  ],
+  "scix_visible": false,
+  "scix_visible_note": "scixVisible 为科学空间展示开关，云端发布回执不含该开关；如需展示请在玻尔网页端确认",
+  "staging_id": "00dce9f8-afb6-4343-9616-5430aba82951",
+  "zip": {
+    "file": "test-control-calc.zip",
+    "bytes": 64777,
+    "sha256": "b0d0e66a0ae0eb63056956525ad96b0d9aa13fb7d8d924df90ccb611947ec982"
+  },
+  "cloud_package": {
+    "skill_md_slot": "SKILL.md（作为 skillContent 写入，publish-check 的 skill_md 检查通过）",
+    "draft_files": [
+      "LICENSE",
+      "references/formulas.md",
+      "references/json_contract.md",
+      "scripts/test_control_calc.py"
+    ],
+    "file_count": 4,
+    "total_size_bytes": 193046
+  },
+  "publish_check": {
+    "publishable": true,
+    "checksum": "8be4d93e4df2af20c710359a6cd8ad3e17524e30005cae32bc628e77eb2cf648",
+    "checksum_algorithm": "sha256-v1",
+    "checks": [
+      {
+        "code": "draft_revision",
+        "status": "passed"
+      },
+      {
+        "code": "skill_md",
+        "status": "passed"
+      },
+      {
+        "code": "manifest",
+        "status": "passed"
+      },
+      {
+        "code": "file_integrity",
+        "status": "passed"
+      },
+      {
+        "code": "package",
+        "status": "passed"
+      }
+    ],
+    "issues": []
+  },
+  "cli_version": "3.2.0",
+  "request_ids": {
+    "preflight": "01b44ea4-27b5-4331-93b4-1dd5696ead96",
+    "commit": "8567c2c4-cb38-4370-abf3-71f52c42e7e4",
+    "publish_check": "fb0ff74e-c968-40a2-8812-fa63b632ae9f",
+    "publish": "1e54f4fc-8bfa-44d8-b412-e1532c8ed66f",
+    "visibility_private": "03fb578b-9993-44da-973f-488ca742880b",
+    "visibility_public": "f6814224-a7b6-4ddd-acb4-3df0833ab590"
+  },
+  "github": {
+    "repo": "shen1950/test-control-calc",
+    "url": "https://github.com/shen1950/test-control-calc",
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "local_install": {
+    "target": "<用户目录>/.bohrium/skills/test-control-calc/",
+    "files": [
+      "SKILL.md",
+      "scripts/test_control_calc.py",
+      "references/formulas.md",
+      "references/json_contract.md"
+    ],
+    "sha256_verified": true
+  },
+  "limitations": [
+    "scixVisible=false：科学空间展示开关需在玻尔网页端确认是否开启",
+    "云端 ZIP 包不含 tests/、output/、README/STATUS（与干净暂存包设计一致）",
+    "云端发布不产生费用（余额 0.00 CNY，回执 notice.sufficient=false 仅余额提示）"
+  ]
+}

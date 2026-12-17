@@ -112,6 +112,13 @@ py -3 ../scix-skill-lint/scripts/skill_lint.py .
 
 本工具所有输出为基于经典教材简化公式的工程估算，仅作教学、方案初筛与整定初值参考；不能替代器件数据手册、标准试验、实测标定、闭环仿真与安全评审。公式约定差异（%FS 口径、SNR 定义、Butterworth 阶数公式、ZN/IMC 系数版本等）“以教材原式为准”。所有结果需工程人员复核后使用。
 
+## 发布信息
+
+- GitHub 公开仓库：<https://github.com/shen1950/test-control-calc>（默认分支 `main`）
+- 玻尔云端 Skill：名称 `test-control-calc`，skill id `2586`，版本 `1.0.0`（versionId `skillver_R6E44S6MkGGzRNE4b8iMH_AS`），可见性 `public`（先 private 后 public 均成功）；`scixVisible=false`（科学空间展示开关，需在玻尔网页端确认）
+- 本机玻尔技能目录：`<用户目录>/.bohrium/skills/test-control-calc/`（SKILL.md / scripts / references，读回 sha256 与仓库一致）
+- 云端发布回执：见 [`output/cloud_publish_receipt.md`](output/cloud_publish_receipt.md) 与 [`output/cloud_publish_receipt.json`](output/cloud_publish_receipt.json)
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
